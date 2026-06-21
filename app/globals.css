@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: #FFF8F5;
+  --color-blush: #FFE4DE;
+  --color-rose: #FFB7B2;
+  --color-coral: #E57F84;
+  --color-wine: #5A2A3C;
+  --color-ink: #2D1F24;
+  --font-sans: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --radius: 1.25rem;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-rose);
+  color: var(--color-wine);
+}
+
+/* Smooth image rendering for cat photos */
+.cat-photo {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Focus-visible rings */
+*:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 2px;
+}
+
+/* Clerk components polish */
+.cl-card {
+  border-radius: var(--radius) !important;
+  box-shadow: 0 20px 60px -20px rgba(90, 42, 60, 0.18) !important;
+}
+
+.cl-formButtonPrimary {
+  background: var(--color-coral) !important;
+}
+
+.cl-formButtonPrimary:hover {
+  background: var(--color-wine) !important;
+}
+
+.cl-footerActionLink {
+  color: var(--color-coral) !important;
+}
+
+.cl-footerActionLink:hover {
+  color: var(--color-wine) !important;
 }
